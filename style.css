@@ -1,0 +1,86 @@
+/* 食物碳足跡計算器 — 樣式表（純 CSS，無框架） */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+  background: #f3f4f6;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+header h1 { margin: 0 0 8px; font-size: 1.8rem; }
+.subtitle { color: #4b5563; margin: 0 0 24px; }
+.subtitle code { background: #e5e7eb; padding: 1px 6px; border-radius: 4px; }
+
+section {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+h2 { font-size: 1.15rem; margin: 0 0 12px; }
+
+.example-box { background: #ecfdf5; border-color: #a7f3d0; }
+.formula { background: #fff; border: 1px solid #d1fae5; border-radius: 8px; padding: 12px; }
+.note { font-size: 0.88rem; color: #6b7280; }
+.hint { font-size: 0.9rem; color: #6b7280; }
+
+.btn {
+  appearance: none;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  background: #fff;
+  color: #111827;
+  margin-right: 8px;
+}
+.btn-primary { background: #059669; border-color: #059669; color: #fff; }
+.btn-primary:hover { background: #047857; }
+.btn-secondary:hover { background: #f3f4f6; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+th { font-size: 0.9rem; color: #6b7280; }
+.food-table input[type="number"] {
+  width: 110px;
+  padding: 8px;
+  font-size: 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+.food-table input[type="number"]:focus { outline: 2px solid #059669; outline-offset: 1px; }
+.item-result { font-weight: 600; white-space: nowrap; }
+.factor-hint { display: block; font-size: 0.8rem; color: #9ca3af; font-weight: 400; }
+
+.result { background: #fffbeb; border-color: #fde68a; }
+.total { font-size: 2.4rem; font-weight: 800; margin: 4px 0 12px; color: #065f46; }
+.total .unit { font-size: 1.1rem; font-weight: 600; }
+.bar-track { height: 12px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0%; background: #059669; transition: width 0.25s ease; }
+.bar-label { font-size: 0.9rem; color: #4b5563; }
+.equivalents { padding-left: 20px; }
+.equivalents li { margin-bottom: 4px; }
+.copy-msg { min-height: 1.2em; font-size: 0.9rem; color: #047857; }
+.breakdown { margin-top: 12px; font-size: 0.92rem; }
+.breakdown .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px dashed #e5e7eb; }
+
+.factor-table td, .factor-table th { font-size: 0.92rem; }
+
+footer { font-size: 0.85rem; color: #6b7280; text-align: center; }
+
+@media (max-width: 520px) {
+  .food-table input[type="number"] { width: 88px; }
+  .total { font-size: 2rem; }
+  section { padding: 16px; }
+}

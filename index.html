@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>食物碳足跡計算器 — 一餐的碳排放是多少？</title>
+<meta name="description" content="輸入一餐吃的食物份量，立即算出碳足跡（kg CO2e）。範例：白飯 200g + 牛肉 100g = 3.10 kg CO2e。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+  <header>
+    <h1>🍚 食物碳足跡計算器</h1>
+    <p class="subtitle">輸入一餐的食物份量，立即算出碳排放量（kg CO₂e）。<br>
+    不需安裝、不需連網，用瀏覽器直接開啟 <code>index.html</code> 就能用。</p>
+  </header>
+
+  <!-- 範例驗算區：白飯 + 牛肉 = 3.1 kg CO2e，數字可手動驗算 -->
+  <section class="example-box" aria-label="範例驗算">
+    <h2>✅ 範例驗算：白飯 + 牛肉 = 3.10 kg CO₂e</h2>
+    <p class="formula">
+      白飯 200 g × 1.5 kg CO₂e/kg = <strong>0.30 kg</strong><br>
+      牛肉 100 g × 28.0 kg CO₂e/kg = <strong>2.80 kg</strong><br>
+      合計：0.30 + 2.80 = <strong>3.10 kg CO₂e</strong>
+    </p>
+    <button type="button" id="load-example" class="btn btn-primary">載入這個範例</button>
+    <button type="button" id="reset-all" class="btn btn-secondary">全部歸零</button>
+    <p class="note">係數為常用估算值（見下方係數表），不同文獻的系統邊界不同，數值會有範圍差異；本頁的重點是計算過程透明、可驗算。</p>
+  </section>
+
+  <!-- 輸入區：由 app.js 依係數表動態產生每一列 -->
+  <section aria-label="輸入食物份量">
+    <h2>輸入你這一餐的份量（公克）</h2>
+    <table class="food-table">
+      <thead>
+        <tr><th>食物</th><th>份量（g）</th><th>碳足跡</th></tr>
+      </thead>
+      <tbody id="food-rows">
+        <!-- 由 app.js 產生 -->
+      </tbody>
+    </table>
+    <p class="hint">小提示：1 碗白飯約 200 g，一份牛排約 150 g，一顆雞蛋約 50 g。</p>
+  </section>
+
+  <!-- 結果區 -->
+  <section class="result" aria-live="polite" aria-label="計算結果">
+    <h2>這一餐的碳足跡</h2>
+    <p class="total"><span id="total">0.00</span> <span class="unit">kg CO₂e</span></p>
+    <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="bar-fill"></div></div>
+    <p class="bar-label" id="bar-label">尚未輸入任何食物。</p>
+    <ul class="equivalents">
+      <li>約等於機車行駛 <strong id="eq-scooter">0</strong> 公里（以每公里約 50 g CO₂e 估算）</li>
+      <li>約需一棵樹吸收 <strong id="eq-tree">0</strong> 天（以每棵樹每年約吸收 21 kg CO₂e 估算）</li>
+    </ul>
+    <button type="button" id="copy-result" class="btn btn-secondary">複製結果摘要</button>
+    <p class="copy-msg" id="copy-msg" role="status"></p>
+    <div id="breakdown" class="breakdown"></div>
+  </section>
+
+  <!-- 係數表：計算依據全部公開 -->
+  <section aria-label="碳排放係數表">
+    <h2>碳排放係數表（計算依據）</h2>
+    <table class="factor-table">
+      <thead><tr><th>食物</th><th>係數（kg CO₂e / 每公斤）</th><th>備註</th></tr></thead>
+      <tbody>
+        <tr><td>白飯（熟飯）</td><td>1.5</td><td>每公斤熟飯</td></tr>
+        <tr><td>牛肉</td><td>28.0</td><td>文獻範圍約 25–60，依飼養方式而異</td></tr>
+        <tr><td>豬肉</td><td>12.1</td><td>—</td></tr>
+        <tr><td>雞肉</td><td>6.9</td><td>—</td></tr>
+        <tr><td>雞蛋</td><td>4.8</td><td>每公斤雞蛋（約 20 顆）</td></tr>
+        <tr><td>牛奶</td><td>3.2</td><td>每公升約 3.2 kg</td></tr>
+        <tr><td>豆腐</td><td>2.0</td><td>—</td></tr>
+        <tr><td>蔬菜</td><td>0.9</td><td>當季葉菜類估算</td></tr>
+        <tr><td>水果</td><td>0.9</td><td>當季水果估算</td></tr>
+      </tbody>
+    </table>
+    <p class="note">
+      係數參考 Poore &amp; Nemecek（2018）《Science》全球食物生命週期評估、
+      Our World in Data 食物碳排放資料等公開資料整理，為「常用估算值」，
+      非官方精確值。實際數值會因產地、飼養方式、運輸距離而異；
+      若用於正式報告，請以客戶指定的係數來源為準。
+    </p>
+  </section>
+
+  <footer>
+    <p>作者：Mii（靜宜大學資管系，Leaflet + Chart.js 碳足跡專題經驗）｜
+    技術：純 HTML / CSS / JavaScript，無後端、無追蹤。</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
